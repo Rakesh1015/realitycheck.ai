@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #38bdf8;
+  /* Sky 400 */
+  --color-primary-hover: #0284c7;
+  /* Sky 600 */
+  --color-secondary: #c084fc;
+  /* Purple 400 */
+  --color-secondary-hover: #9333ea;
+  /* Purple 600 */
+  --color-accent: #f472b6;
+  /* Pink 400 */
+
+  --color-background-base: #020617;
+  /* Slate 950 */
+  --color-background-raised: #0f172a;
+  /* Slate 900 */
+  --color-background-overlay: rgba(15, 23, 42, 0.7);
+
+  --color-text-main: #f8fafc;
+  /* Slate 50 */
+  --color-text-muted: #94a3b8;
+  /* Slate 400 */
+
+  --font-sans: 'Inter', 'DM Sans', sans-serif;
+  --font-heading: 'Outfit', 'Space Grotesk', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-[var(--color-text-main)] bg-[var(--color-background-base)] font-sans antialiased overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold text-[var(--color-text-main)];
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+
+  /* Premium Glassmorphism */
+  .glass-card {
+    background: rgba(15, 23, 42, 0.4);
+    /* Slate 900 semi-transparent */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Animated Gradient Button */
+  .gradient-button {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    /* Primary shadow */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .gradient-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .gradient-button:hover::before {
+    opacity: 1;
+  }
+
+  .gradient-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(192, 132, 252, 0.5);
+    /* Secondary shadow */
+  }
+
+  /* Utility Background Elements */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb-primary {
+    background: var(--color-primary);
+  }
+
+  .glow-orb-secondary {
+    background: var(--color-secondary);
+  }
+
+  .glow-orb-accent {
+    background: var(--color-accent);
+  }
+}
